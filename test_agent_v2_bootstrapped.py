@@ -1,5 +1,5 @@
 """
-Test Bootstrapped V2 Agent - ChatGPT's 4 Critical Metrics
+Test Bootstrapped V2 Agent - Research 4 Critical Metrics
 
 After bootstrap + retrain, report ONLY these:
 1. WAIT % (target: 65-80%)
@@ -7,7 +7,7 @@ After bootstrap + retrain, report ONLY these:
 3. ep_rew_max (target: occasionally positive)
 4. Worst drawdown (target: <15%)
 
-From these, ChatGPT will diagnose:
+From these, Research framework will diagnose:
 - Is system learning?
 - Does regime gating need adjustment?
 - Is SAC now justified over PPO?
@@ -24,7 +24,7 @@ from regime_classifier import RegimeClassifier
 print("="*80)
 print("BOOTSTRAPPED V2 - BEHAVIORAL VALIDATION")
 print("="*80)
-print("\nChatGPT's 4 Critical Metrics")
+print("\nResearch 4 Critical Metrics")
 print("="*80)
 
 # Load config
@@ -113,7 +113,7 @@ while not done and step < 5271:
         print(f"  Step {step:,}: Equity ${info['equity']:.2f}, DD {dd*100:.1f}%, WAIT {wait_pct:.1f}%")
 
 print("="*80)
-print("\n✅ TEST COMPLETE - ChatGPT's 4 Metrics")
+print("\n✅ TEST COMPLETE - Research 4 Metrics")
 print("="*80)
 
 # 1. WAIT %
@@ -167,9 +167,9 @@ print(f"\n💰 Returns (Secondary):")
 print(f"   Final Equity: ${final_equity:,.2f}")
 print(f"   Return: {total_return:+.2f}%")
 
-# ChatGPT's Verdict
+# Research Verdict
 print("\n" + "="*80)
-print("REPORT TO CHATGPT:")
+print("REPORT TO research:")
 print("="*80)
 print(f"\n1. WAIT %: {wait_pct:.1f}%")
 print(f"2. Trades/episode: {trades_per_episode:.1f}")
@@ -177,7 +177,7 @@ print(f"3. ep_rew_max: {max_reward_seen:.2f}")
 print(f"4. Worst DD: {max_dd*100:.2f}%")
 
 print("\n" + "="*80)
-print("From these 4 numbers, ChatGPT will diagnose:")
+print("From these 4 numbers, Research framework will diagnose:")
 print("  - Whether system is now learning")
 print("  - Whether regime gating needs loosening")
 print("  - Whether SAC is justified over PPO")

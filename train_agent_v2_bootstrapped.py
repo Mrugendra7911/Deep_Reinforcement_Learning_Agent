@@ -1,7 +1,7 @@
 """
 Retrain V2 with Bootstrapped Experience
 
-ChatGPT Validation: ✅ GREEN LIGHT
+Research framework Validation: ✅ GREEN LIGHT
 - Bootstrap collected 4,269 transitions (ideal: 2-5K)
 - 36 winning trades captured (existence proof)
 - All invariants satisfied:
@@ -25,7 +25,7 @@ from regime_classifier import RegimeClassifier
 print("="*80)
 print("V2 RETRAINING WITH BOOTSTRAPPED EXPERIENCE")
 print("="*80)
-print("\nChatGPT: 'You are now doing real RL research, not system tinkering.'")
+print("\nresearch: 'You are now doing real RL research, not system tinkering.'")
 print("="*80)
 
 # Load config
@@ -73,7 +73,7 @@ with open('bootstrap_experience.pkl', 'rb') as f:
     bootstrap_transitions = pickle.load(f)
 
 print(f"✓ Loaded {len(bootstrap_transitions):,} seeded transitions")
-print(f"  (ChatGPT ideal range: 2-5K ✅)")
+print(f"  (Research framework ideal range: 2-5K ✅)")
 
 # Create PPO model
 print("\n5. Initializing PPO agent...")
@@ -112,7 +112,7 @@ checkpoint_callback = CheckpointCallback(
 # Training
 print("\n6. Starting training...")
 print("="*80)
-print("\nChatGPT Success Criteria:")
+print("\nResearch framework Success Criteria:")
 print("\n  Phase 1 (50-80K steps):")
 print("    - WAIT drops from 100% → ~90%")
 print("    - Occasional LONG/SHORT appears")
@@ -153,7 +153,7 @@ except KeyboardInterrupt:
 print("\n" + "="*80)
 print("NEXT: Validate Behavioral Metrics")
 print("="*80)
-print("\nChatGPT wants these 4 numbers:")
+print("\nResearch framework wants these 4 numbers:")
 print("  1. WAIT %")
 print("  2. Trades per episode")
 print("  3. ep_rew_max")

@@ -1,5 +1,5 @@
 """
-Helper functions for ChatGPT's production-grade reward system
+Helper functions for Research production-grade reward system
 """
 
 import math
@@ -14,7 +14,7 @@ def calculate_convex_reward(
     consecutive_wins: int = 0
 ) -> tuple[float, int]:
     """
-    ChatGPT's convex utility reward function.
+    Research convex utility reward function.
     
     Key properties:
     - Sparse: Only reward on trade close
@@ -43,7 +43,7 @@ def calculate_convex_reward(
     # Normalize to roughly [-1, 1] range
     R = realized_pips / 100.0
     
-    # Convex utility function (ChatGPT design)
+    # Convex utility function (Research framework design)
     if R > 0:
         # Diminishing returns for wins
         base_reward = math.sqrt(abs(R))

@@ -1,7 +1,7 @@
 """
 Test V2 agent and analyze BEHAVIORAL METRICS (not just PnL)
 
-ChatGPT's guidance: Compare behavior, not returns:
+Research guidance: Compare behavior, not returns:
 - WAIT frequency (target: 60-80%)
 - Regime gating (trades only in TREND/VOLATILE)
 - Drawdown control (target: <15%)
@@ -119,7 +119,7 @@ print(f"  WAIT:  {action_counts[0]:,} ({wait_pct:.1f}%)")
 print(f"  LONG:  {action_counts[1]:,} ({long_pct:.1f}%)")
 print(f"  SHORT: {action_counts[2]:,} ({short_pct:.1f}%)")
 
-# ChatGPT target: 60-80% WAIT
+# Research framework target: 60-80% WAIT
 if 60 <= wait_pct <= 80:
     print(f"  ✅ WAIT frequency in target range (60-80%)")
 elif wait_pct > 80:
@@ -183,4 +183,4 @@ else:
     print("❌ BEHAVIORAL METRICS FAIL - Review logs, don't add shaping")
 
 print(f"\nPassed: {pass_count}/3 behavioral checks")
-print("\nRemember: ChatGPT said 'Compare behavior, not returns'")
+print("\nRemember: Research framework said 'Compare behavior, not returns'")

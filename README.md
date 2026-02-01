@@ -141,3 +141,6 @@ GitHub: [@Mrugendra7911](https://github.com/Mrugendra7911)
 ---
 
 **Note**: This is a research project. Do not use for live trading without extensive validation and risk management.
+
+# Deep_Reinforcement_Learning_Agent
+Deep Reinforcement Learning trading agent (PPO/DQN) for EUR/USD with regime-based gating and risk-aware reward shaping. Implements bootstrap experience buffers, convex P&amp;L rewards, and drawdown constraints for selective algorithmic trading under sparse reward conditions.

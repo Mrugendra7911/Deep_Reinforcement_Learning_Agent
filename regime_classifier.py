@@ -90,7 +90,7 @@ class RegimeClassifier:
         """
         Create regime labels from historical OHLC data.
         
-        CRITICAL FIX (ChatGPT): Use forward-looking dispersion, not MA spread
+        CRITICAL FIX (research): Use forward-looking dispersion, not MA spread
         to avoid label leakage with RL observations.
         
         Logic:
@@ -200,7 +200,7 @@ class RegimeClassifier:
         """
         Gate-keeping: only trade in TREND or VOLATILE regimes.
         
-        RANGE trading excluded (ChatGPT recommendation):
+        RANGE trading excluded (Research framework recommendation):
         - RANGE requires mean-reversion logic
         - RL agent designed for trend/momentum
         

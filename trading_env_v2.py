@@ -1,6 +1,6 @@
 # trading_env_v2.py - Production-Grade RL Trading Environment
 """
-HARD RULES (ChatGPT v2 Design):
+HARD RULES (Research framework v2 Design):
 ❌ No unrealized PnL reward
 ❌ No time penalties
 ❌ No win streak bonuses
@@ -34,7 +34,7 @@ class ForexTradingEnvV2(gym.Env):
     """
     Production RL Trading Environment - V2
     
-    Key Design Principles (ChatGPT approved):
+    Key Design Principles (Research framework approved):
     1. Sparse reward - only signal on trade close
     2. Convex asymmetric utility
     3. Persistent drawdown penalty (capped)
@@ -142,7 +142,7 @@ class ForexTradingEnvV2(gym.Env):
     
     def step(self, action: int) -> Tuple:
         """
-        Execute one step (ChatGPT's <60 line blueprint)
+        Execute one step (Research <60 line blueprint)
         """
         # 1) Advance market & check SL/TP
         reward = 0.0
@@ -156,7 +156,7 @@ class ForexTradingEnvV2(gym.Env):
         current_dd = self._calculate_drawdown()
         reward -= self._dd_penalty(current_dd)
         
-        # 4) Clip reward (ChatGPT: prevent Q-function explosions)
+        # 4) Clip reward (research: prevent Q-function explosions)
         reward = np.clip(reward, -10.0, 10.0)
         
         # 5) Execute new action if flat
@@ -212,7 +212,7 @@ class ForexTradingEnvV2(gym.Env):
     def _execute_action(self, action: int):
         """
         Execute action if regime allows trading.
-        ChatGPT: Gate execution, not environment progression.
+        research: Gate execution, not environment progression.
         """
         if action == 0:  # WAIT
             return
@@ -266,7 +266,7 @@ class ForexTradingEnvV2(gym.Env):
     
     def _calculate_convex_reward(self, realized_pips: float) -> float:
         """
-        ChatGPT's convex utility function.
+        Research convex utility function.
         - Asymmetric loss penalty (2x)
         - Diminishing returns for wins
         - Regime-scaled
@@ -298,7 +298,7 @@ class ForexTradingEnvV2(gym.Env):
     def _dd_penalty(self, current_dd: float) -> float:
         """
         Persistent drawdown penalty (capped).
-        ChatGPT: Prevent DD from dominating learning late in episodes.
+        research: Prevent DD from dominating learning late in episodes.
         """
         penalty = 5.0 * current_dd
         return min(penalty, 2.0)  # Cap at 2.0
@@ -345,7 +345,7 @@ class ForexTradingEnvV2(gym.Env):
     
     def _check_done(self) -> bool:
         """
-        Termination conditions (ChatGPT rules):
+        Termination conditions (Research framework rules):
         1. End of data ✅
         2. Bankruptcy (equity ≤ 0) ✅
         3. NO drawdown termination ❌

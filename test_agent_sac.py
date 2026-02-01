@@ -1,5 +1,5 @@
 """
-Test SAC Agent - ChatGPT's 4 Critical Metrics
+Test SAC Agent - Research 4 Critical Metrics
 
 Same validation as before, now for SAC:
 1. WAIT % (target: 65-80%)
@@ -18,7 +18,7 @@ from regime_classifier import RegimeClassifier
 print("="*80)
 print("SAC V2 - BEHAVIORAL VALIDATION")
 print("="*80)
-print("\nChatGPT's 4 Critical Metrics")
+print("\nResearch 4 Critical Metrics")
 print("="*80)
 
 # Load config
@@ -107,7 +107,7 @@ while not done and step < 5271:
         print(f"  Step {step:,}: Equity ${info['equity']:.2f}, DD {dd*100:.1f}%, WAIT {wait_pct:.1f}%")
 
 print("="*80)
-print("\n✅ TEST COMPLETE - ChatGPT's 4 Metrics")
+print("\n✅ TEST COMPLETE - Research 4 Metrics")
 print("="*80)
 
 # 1. WAIT %
@@ -167,9 +167,9 @@ print(f"   WAIT:  {action_counts[0]:,} ({action_counts[0]/total_actions*100:.1f}
 print(f"   LONG:  {action_counts[1]:,} ({action_counts[1]/total_actions*100:.1f}%)")
 print(f"   SHORT: {action_counts[2]:,} ({action_counts[2]/total_actions*100:.1f}%)")
 
-# ChatGPT's Verdict
+# Research Verdict
 print("\n" + "="*80)
-print("REPORT TO CHATGPT:")
+print("REPORT TO research:")
 print("="*80)
 print(f"\n1. WAIT %: {wait_pct:.1f}%")
 print(f"2. Trades/episode: {trades_per_episode:.1f}")
@@ -177,7 +177,7 @@ print(f"3. ep_rew_max: {max_reward_seen:.2f}")
 print(f"4. Worst DD: {max_dd*100:.2f}%")
 
 print("\n" + "="*80)
-print("From these 4 numbers, ChatGPT will diagnose:")
+print("From these 4 numbers, Research framework will diagnose:")
 print("  - Whether SAC succeeded where PPO failed")
 print("  - Whether system is ready for WFO")
 print("  - Whether EUR/USD is viable for production")

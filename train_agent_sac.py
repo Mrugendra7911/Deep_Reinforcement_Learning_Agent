@@ -1,5 +1,5 @@
 """
-SAC Training - ChatGPT Path A (RECOMMENDED)
+SAC Training - Off-Policy Approach (RECOMMENDED)
 
 Why SAC:
 - Off-policy: can use bootstrap replay buffer
@@ -16,7 +16,7 @@ What's unchanged:
 What's changed:
 ❌ PPO → ✅ SAC (algorithm only)
 
-ChatGPT: "PPO served as baseline falsification. It proved
+research: "PPO served as baseline falsification. It proved
          this environment needs off-policy learning."
 """
 
@@ -31,7 +31,7 @@ from indicators import load_and_preprocess_data
 from regime_classifier import RegimeClassifier
 
 print("="*80)
-print("DQN TRAINING - ChatGPT Path A (Off-Policy)")
+print("DQN TRAINING - Off-Policy Approach (Off-Policy)")
 print("="*80)
 print("\n'PPO didn't fail. PPO passed its test.'")
 print("It proved this environment demands off-policy learning.\n")
@@ -186,7 +186,7 @@ eval_callback = EvalCallback(
 # Training
 print("\n8. Starting SAC training (400K steps)...")
 print("="*80)
-print("\nChatGPT Success Criteria:")
+print("\nResearch framework Success Criteria:")
 print("\n  Early Phase (50-100K):")
 print("    - WAIT% starts high (~90-95%)")
 print("    - Occasional trades appear")
@@ -238,7 +238,7 @@ print("\n" + "="*80)
 print("NEXT: Validate SAC Performance")
 print("="*80)
 print("\nRun: python test_agent_sac.py")
-print("\nReport ChatGPT's 4 metrics:")
+print("\nReport Research 4 metrics:")
 print("  1. WAIT %")
 print("  2. Trades per episode")
 print("  3. ep_rew_max")

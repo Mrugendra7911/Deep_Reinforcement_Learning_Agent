@@ -1,7 +1,7 @@
 """
 Risk Management Engine (Layer C) - Rule-Based
 
-CRITICAL FIX (ChatGPT): Cap risk, not notional size!
+CRITICAL FIX (research): Cap risk, not notional size!
 """
 
 import numpy as np
@@ -23,7 +23,7 @@ class RiskEngine:
         """
         Initialize with production-ready defaults.
         
-        ChatGPT recommended:
+        Research framework recommended:
         - 0.5% risk per trade (conservative)
         - 2.0× ATR for SL (balanced)
         - Risk:Reward = 2:1
@@ -44,7 +44,7 @@ class RiskEngine:
         self.cooldown_after_loss_hours = config.get('cooldown_after_loss_hours', 4)
         
         # Logging
-        self.rejected_trades = []  # ChatGPT: log rejections for diagnostics
+        self.rejected_trades = []  # research: log rejections for diagnostics
     
     def calculate_position_size(
         self,
@@ -69,7 +69,7 @@ class RiskEngine:
         # Risk in USD
         risk_usd = equity * self.fixed_risk_pct
         
-        # Apply hard cap (ChatGPT fix)
+        # Apply hard cap (Research framework fix)
         risk_usd = min(risk_usd, self.max_risk_usd)
         
         # SL distance in pips
@@ -131,7 +131,7 @@ class RiskEngine:
         """
         Gate-keeping: enforce hard constraints.
         
-        ChatGPT: Log rejection reason for diagnostics!
+        research: Log rejection reason for diagnostics!
         
         Returns:
             (allowed, reason)
@@ -173,7 +173,7 @@ class RiskEngine:
         """
         Diagnostic: why are trades being rejected?
         
-        ChatGPT recommendation for debugging undertrading.
+        Research framework recommendation for debugging undertrading.
         """
         if not self.rejected_trades:
             return {'total_rejections': 0}

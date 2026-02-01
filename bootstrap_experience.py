@@ -1,7 +1,7 @@
 """
 Bootstrap Experience Buffer - Root Cause 1 Fix
 
-ChatGPT's prescribed solution:
+Prescribed solution:
 "Run 1-2 episodes with random actions, collect transitions,
  seed replay buffer, start training normally."
 

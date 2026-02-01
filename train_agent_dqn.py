@@ -1,5 +1,5 @@
 """
-DQN Training - ChatGPT Path A (Off-Policy for Discrete Actions)
+DQN Training - Off-Policy Approach (Off-Policy for Discrete Actions)
 
 Why DQN (not SAC):
 - Off-policy: can use bootstrap replay buffer ✅
@@ -15,7 +15,7 @@ What's unchanged:
 ✓ Regime gating (classifier enabled)
 ✓ Risk engine (drawdown penalty)
 
-ChatGPT: "PPO served as baseline falsification. It proved
+research: "PPO served as baseline falsification. It proved
          this environment needs off-policy learning."
 """
 
@@ -30,7 +30,7 @@ from indicators import load_and_preprocess_data
 from regime_classifier import RegimeClassifier
 
 print("="*80)
-print("DQN TRAINING - ChatGPT Path A (Off-Policy, Discrete Actions)")
+print("DQN TRAINING - Off-Policy Approach (Off-Policy, Discrete Actions)")
 print("="*80)
 print("\n'PPO didn't fail. PPO passed its test.'")
 print("It proved this environment demands off-policy learning.\n")
@@ -188,7 +188,7 @@ eval_callback = EvalCallback(
 # Training
 print("\n8. Starting DQN training (400K steps)...")
 print("="*80)
-print("\nChatGPT Success Criteria:")
+print("\nResearch framework Success Criteria:")
 print("\n  Early Phase (50-100K):")
 print("    - WAIT% starts high (~90-95%)")
 print("    - Exploration active (ε decreasing)")
@@ -240,7 +240,7 @@ print("\n" + "="*80)
 print("NEXT: Validate DQN Performance")
 print("="*80)
 print("\nRun: python test_agent_dqn.py")
-print("\nReport ChatGPT's 4 metrics:")
+print("\nReport Research 4 metrics:")
 print("  1. WAIT %")
 print("  2. Trades per episode")
 print("  3. ep_rew_max")
