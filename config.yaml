@@ -1,0 +1,105 @@
+# Configuration for Reinforcement Learning Trading System
+
+# Data Paths
+data:
+  # IMPORTANT: Using single file to ensure proper temporal split with NO OVERLAP
+  train_file: 'data/EURUSD_Candlestick_1_Hour_BID_01.07.2020-15.07.2023.csv'
+  
+  # REMOVED: Separate test file causes data leakage (Feb-Jul 2023 appears in both!)
+  # test_file: 'data/test_EURUSD_Candlestick_1_Hour_BID_20.02.2023-22.02.2025.csv'
+  # 
+  # Instead, we use train_test_split below to create a clean temporal split"
+  datetime_column: "Time (EET)"
+
+# Training Configuration
+training:
+  total_timesteps: 600000
+  checkpoint_freq: 50000
+  checkpoint_dir: './checkpoints'
+  model_save_path: './models'
+  tensorboard_log: './tensorboard_log'
+  
+  # CRITICAL: 70/30 split ensures NO OVERLAP
+  # Train: Jul 2020 - Dec 2021 (~70% of data)
+  # Test:  Jan 2022 - Jul 2023  (~30% of data)
+  train_test_split: 0.70  # Changed from 0.80 to reduce overfitting risk/checkpoints"
+
+# Environment Configuration
+environment:
+  window_size: 30
+  # Simplified action space from 8x8 to 3x3 for faster learning
+  sl_options: [20, 40, 80]
+  tp_options: [30, 60, 120]
+  pip_value: 0.0001
+  lot_size: 100000.0
+  
+  # Friction Parameters
+  spread_pips: 1.0
+  commission_pips: 0.0
+  max_slippage_pips: 0.2
+  
+  # Episode Configuration
+  random_start: true
+  min_episode_steps: 1000
+  episode_max_steps: 2000
+  
+  # Reward Shaping
+  reward_scale: 1.0
+  unrealized_delta_weight: 0.0
+  hold_reward_weight: 0.0
+  open_penalty_pips: 0.0
+  time_penalty_pips: 0.0
+
+# Risk Management Configuration
+risk:
+  # Position Sizing
+  risk_per_trade_pct: 0.02  # Risk 2% of equity per trade
+  max_position_pct: 0.10     # Max 10% of equity in any position
+  
+  # Equity Protection
+  max_drawdown_pct: 0.30     # Stop trading if 30% drawdown from peak (increased from 0.20)
+  max_daily_loss_pct: 0.05   # Max 5% loss per day
+  
+  # Trade Management
+  max_trades_per_day: 10
+  min_equity_usd: 5000.0     # Minimum equity to continue trading
+
+# PPO Model Hyperparameters
+ppo:
+  policy: "MlpPolicy"
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01  # Add regularization to prevent overfitting
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  verbose: 1
+
+# Hyperparameter Tuning (Optuna)
+optuna:
+  enabled: false
+  n_trials: 50
+  study_name: "ppo_forex_optimization"
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "trading_system.log"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Walk-Forward Analysis
+walk_forward:
+  enabled: false
+  n_splits: 5
+  train_pct: 0.7
+
+# Results and Visualization
+results:
+  output_dir: "./results"
+  save_equity_curve: true
+  save_trades_csv: true
+  generate_report: true

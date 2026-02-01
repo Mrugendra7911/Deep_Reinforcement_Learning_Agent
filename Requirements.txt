@@ -1,0 +1,35 @@
+﻿# Core Dependencies for RL Trading System
+# Install with: pip install -r Requirements.txt
+
+# Core RL and Gym
+stable-baselines3>=2.0.0
+gymnasium>=0.29.0
+gym>=0.26.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+pandas-ta>=0.3.14b0
+
+# Machine Learning
+scikit-learn>=1.3.0
+torch>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Configuration and Utilities
+pyyaml>=6.0
+requests>=2.31.0
+
+# Risk Management and Metrics
+statsmodels>=0.14.0
+
+# Visualization and Logging
+tensorboard>=2.10.0
+
+# Hyperparameter Optimization (optional, can be installed separately if needed)
+optuna>=3.0.0
+
+# Testing (optional, for development)
+pytest>=7.4.0

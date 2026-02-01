@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Training Outputs (Large Files - Regeneratable)
+checkpoints/
+checkpoints_v2/
+checkpoints_v2_bootstrapped/
+checkpoints_sac/
+checkpoints_dqn/
+tensorboard_log/
+tensorboard_log_v2/
+tensorboard_log_v2_bootstrapped/
+tensorboard_log_sac/
+tensorboard_log_dqn/
+*.log
+
+# Model Files (Large - Keep Best Model Only)
+models/*.zip
+!models/README.md
+
+# Results
+results/
+results_v2/
+results_sac/
+results_dqn/
+
+# Bootstrap Experience (Large Pickle File)
+bootstrap_experience.pkl
+
+# Data Files (Optional - Too Large for Git)
+# Uncomment if you don't want to commit data
+# data/*.csv
+
+# Jupyter Notebooks Checkpoints
+.ipynb_checkpoints/
+
+# PyCharm
+.idea/
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
